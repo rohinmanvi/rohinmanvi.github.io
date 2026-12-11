@@ -31,8 +31,17 @@
   h2 { margin-top: 20px; }
   h3 { font-size: 16px; margin: 28px 0 10px; }
   img.me { float: right; width: 150px; max-width: 35%; height: auto; margin: 0 0 12px 20px; }
-  ul { padding-left: 1.4em; }
-  li { margin-bottom: 0.7em; }
+  .publications { list-style: none; margin: 0; padding: 0; }
+  .publications li {
+    display: grid;
+    grid-template-columns: clamp(80px, 20vw, 120px) minmax(0, 1fr);
+    gap: clamp(10px, 2.5vw, 16px);
+    align-items: start;
+    margin-bottom: 16px;
+  }
+  .paper-preview { display: block; width: 100%; height: auto; }
+  /* The ICVL teaser is a wide strip. Show the mistake and correction at thumbnail size. */
+  .icvl-preview { aspect-ratio: 4 / 3; object-fit: cover; object-position: 64% center; }
 </style>
 </head>
 <body>
@@ -53,22 +62,37 @@
   </p>
 
   <h3>Selected publications</h3>
-  <ul>
-    <li>Token-Level Credit Assignment via In-Context Value Learning<br>
-      <em>Rohin Manvi</em>, Joey Hong, Kevin Frans, and Sergey Levine<br>
-      2026 · <a href="https://arxiv.org/abs/2611.35388">arXiv</a></li>
-    <li>Zero-Overhead Introspection for Adaptive Test-Time Compute<br>
-      <em>Rohin Manvi</em>, Joey Hong, Tim Seyde, Maxime Labonne, Mathias Lechner, and Sergey Levine<br>
-      In The Fourteenth International Conference on Learning Representations, 2026 · <a href="https://arxiv.org/abs/2512.01457">arXiv</a> · <a href="https://github.com/rohinmanvi/ZIP-RC">Code</a> · <a href="https://rohinmanvi.github.io/ZIP-RC/">Website</a></li>
-    <li>Adaptive Inference-Time Compute: LLMs Can Predict if They Can Do Better, Even Mid-Generation<br>
-      <em>Rohin Manvi</em>, Anikait Singh, and Stefano Ermon<br>
-      2024 · <a href="http://arxiv.org/abs/2410.02725">arXiv</a></li>
-    <li>Large Language Models are Geographically Biased<br>
-      <em>Rohin Manvi</em>, Samar Khanna, Marshall Burke, David B. Lobell, and Stefano Ermon<br>
-      In Forty-first International Conference on Machine Learning, 2024 · <a href="http://arxiv.org/abs/2402.02680">arXiv</a> · <a href="https://github.com/rohinmanvi/GeoLLM">Code</a></li>
-    <li>GeoLLM: Extracting Geospatial Knowledge from Large Language Models<br>
-      <em>Rohin Manvi</em>, Samar Khanna, Gengchen Mai, Marshall Burke, David B. Lobell, and Stefano Ermon<br>
-      In The Twelfth International Conference on Learning Representations, 2024 · <a href="http://arxiv.org/abs/2310.06213">arXiv</a> · <a href="https://github.com/rohinmanvi/GeoLLM">Code</a> · <a href="https://rohinmanvi.github.io/GeoLLM/">Website</a></li>
+  <ul class="publications" role="list">
+    <li>
+      <img class="paper-preview icvl-preview" src="/assets/img/papers/icvl.png" width="2292" height="392" alt="Token-level value heatmap highlighting a reasoning mistake and its correction">
+      <div>Token-Level Credit Assignment via In-Context Value Learning<br>
+        <em>Rohin Manvi</em>, Joey Hong, Kevin Frans, and Sergey Levine<br>
+        2026 · <a href="https://arxiv.org/abs/2611.35388">arXiv</a></div>
+    </li>
+    <li>
+      <img class="paper-preview" src="/assets/img/papers/zip-rc.webp" width="480" height="399" alt="Diagram of how ZIP-RC predicts reward and response length from unused logits" loading="lazy">
+      <div>Zero-Overhead Introspection for Adaptive Test-Time Compute<br>
+        <em>Rohin Manvi</em>, Joey Hong, Tim Seyde, Maxime Labonne, Mathias Lechner, and Sergey Levine<br>
+        In The Fourteenth International Conference on Learning Representations, 2026 · <a href="https://arxiv.org/abs/2512.01457">arXiv</a> · <a href="https://github.com/rohinmanvi/ZIP-RC">Code</a> · <a href="https://rohinmanvi.github.io/ZIP-RC/">Website</a></div>
+    </li>
+    <li>
+      <img class="paper-preview" src="/assets/img/papers/adaptive-compute.webp" width="480" height="368" alt="Examples of language models predicting whether restarting a response would help" loading="lazy">
+      <div>Adaptive Inference-Time Compute: LLMs Can Predict if They Can Do Better, Even Mid-Generation<br>
+        <em>Rohin Manvi</em>, Anikait Singh, and Stefano Ermon<br>
+        2024 · <a href="http://arxiv.org/abs/2410.02725">arXiv</a></div>
+    </li>
+    <li>
+      <img class="paper-preview" src="/assets/img/papers/geo-bias.webp" width="480" height="370" alt="Four world maps showing geographic patterns in language-model judgments" loading="lazy">
+      <div>Large Language Models are Geographically Biased<br>
+        <em>Rohin Manvi</em>, Samar Khanna, Marshall Burke, David B. Lobell, and Stefano Ermon<br>
+        In Forty-first International Conference on Machine Learning, 2024 · <a href="http://arxiv.org/abs/2402.02680">arXiv</a> · <a href="https://github.com/rohinmanvi/GeoLLM">Code</a></div>
+    </li>
+    <li>
+      <img class="paper-preview" src="/assets/img/papers/geollm.webp" width="480" height="427" alt="Maps comparing population estimates from a baseline model and GPT-3.5" loading="lazy">
+      <div>GeoLLM: Extracting Geospatial Knowledge from Large Language Models<br>
+        <em>Rohin Manvi</em>, Samar Khanna, Gengchen Mai, Marshall Burke, David B. Lobell, and Stefano Ermon<br>
+        In The Twelfth International Conference on Learning Representations, 2024 · <a href="http://arxiv.org/abs/2310.06213">arXiv</a> · <a href="https://github.com/rohinmanvi/GeoLLM">Code</a> · <a href="https://rohinmanvi.github.io/GeoLLM/">Website</a></div>
+    </li>
   </ul>
 
 </main>
